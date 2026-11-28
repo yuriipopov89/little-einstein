@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Маленький Эйнштейн">
-<title>Маленький Эйнштейн — Большие приключения v0.5</title>
+<title>Маленький Эйнштейн — Большие приключения v0.6</title>
 <style>
 :root{--ink:#24435d;--sky:#8de1f5;--blue:#68c9ed;--gold:#ffd36e;--green:#7bd9a2;--pink:#ff9eb7;--white:#fff;--shadow:#367f9140}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
@@ -172,7 +172,7 @@ header{padding-top:16px}
 <body>
 <div class="app">
 <header>
- <div class="brand">🔬 МАЛЕНЬКИЙ ЭЙНШТЕЙН<br><small>БОЛЬШИЕ ПРИКЛЮЧЕНИЯ · v0.5</small></div>
+ <div class="brand">🔬 МАЛЕНЬКИЙ ЭЙНШТЕЙН<br><small>БОЛЬШИЕ ПРИКЛЮЧЕНИЯ · v0.6</small></div>
  <div class="stats"><div class="stat">⭐ <span id="stars">0</span></div><div class="stat">🏅 <span id="medals">0</span></div></div>
 </header>
 
@@ -318,6 +318,21 @@ const adventures={
   {title:"Что тонет, что плавает?",story:"Некоторые предметы плавают на воде, а другие тонут. Это зависит от материала, формы и плотности предмета.",q:"Что обычно плавает на воде?",a:["Деревянная щепка","Металлический ключ","Камень"],c:0,hint:"Дерево часто легче воды по средней плотности.",game:"Выбери предметы, которые часто плавают.",items:["🪵","🧽","🪨"],good:[0,1]},
   {title:"Магнитный секрет",story:"Магнит притягивает некоторые металлические предметы, например железные скрепки. Но не все металлы притягиваются магнитом.",q:"Что может притянуть магнит?",a:["Железную скрепку","Бумажный лист","Деревянную ложку"],c:0,hint:"Скрепку часто делают из стали.",game:"Найди предметы, которые могут притянуться магнитом.",items:["📎","🧲","🍃"],good:[0,1]},
   {title:"Свет и тень",story:"Когда предмет преграждает путь свету, за ним может появиться тень. Тень меняется, если перемещать источник света или предмет.",q:"Когда появляется тень?",a:["Когда предмет закрывает свет","Когда звучит музыка","Когда идёт снег"],c:0,hint:"Попробуй представить фонарик и игрушку.",game:"Выбери источники света.",items:["🔦","☀️","🥄"],good:[0,1]}
+ ]},
+ space:{icon:"🚀",title:"Космическое путешествие",desc:"Полетим к планетам, звёздам и узнаем, как устроена наша Солнечная система.",tasks:[
+  {title:"Соседка Земли",story:"Земля — наш дом. Она движется вокруг Солнца, а Луна обращается вокруг Земли.",q:"Как называется естественный спутник Земли?",a:["Луна","Марс","Солнце"],c:0,hint:"Ночью мы часто видим её на небе.",game:"Выбери объекты космоса.",items:["🌙","🪐","🍎"],good:[0,1]},
+  {title:"Красная планета",story:"Марс называют Красной планетой из-за цвета его поверхности. Учёные изучают его с помощью специальных аппаратов.",q:"Какую планету называют Красной?",a:["Марс","Венера","Земля"],c:0,hint:"Её название начинается на М.",game:"Найди космические аппараты и планеты.",items:["🔭","🚀","🚲"],good:[0,1]},
+  {title:"Солнечный свет",story:"Солнце — звезда. Оно даёт Земле свет и тепло, благодаря которым существует жизнь.",q:"Что даёт Земле свет и тепло?",a:["Солнце","Луна","Комета"],c:0,hint:"Утром оно появляется на небе.",game:"Выбери то, что связано с Солнцем.",items:["☀️","🌻","🧊"],good:[0,1]}
+ ]},
+ dinos:{icon:"🦕",title:"Долина динозавров",desc:"Отправимся в далёкое прошлое и познакомимся с древними животными и окаменелостями.",tasks:[
+  {title:"Древние гиганты",story:"Динозавры жили на Земле очень давно. Одни были огромными, другие — небольшими.",q:"Когда жили динозавры?",a:["Очень давно","Сегодня в городах","В океане сейчас все"],c:0,hint:"Их время было задолго до появления людей.",game:"Выбери древних животных.",items:["🦖","🦕","🐈"],good:[0,1]},
+  {title:"Кто ел растения?",story:"Некоторые динозавры питались растениями. Их называют травоядными.",q:"Чем питались травоядные динозавры?",a:["Растениями","Камнями","Металлом"],c:0,hint:"Они ели листья и другую зелень.",game:"Найди растительную пищу.",items:["🌿","🍃","🔩"],good:[0,1]},
+  {title:"Следы прошлого",story:"Окаменелости — это сохранившиеся остатки или следы древних организмов. По ним учёные узнают о прошлом.",q:"Как учёные узнают о динозаврах?",a:["По окаменелостям","По современным машинам","По облакам"],c:0,hint:"Их находят в горных породах.",game:"Выбери инструменты исследователя.",items:["🦴","🔎","🎈"],good:[0,1]}
+ ]},
+ body:{icon:"🫀",title:"Секреты человеческого тела",desc:"Узнаем, как работают наши органы чувств, сердце и лёгкие.",tasks:[
+  {title:"Наше сердце",story:"Сердце — сильная мышца. Оно помогает крови двигаться по всему телу.",q:"Что помогает крови двигаться по телу?",a:["Сердце","Волосы","Ногти"],c:0,hint:"Оно стучит в груди.",game:"Выбери части тела и органы.",items:["❤️","🫁","🧸"],good:[0,1]},
+  {title:"Чем мы дышим?",story:"Лёгкие помогают нам дышать. Воздух поступает в организм, когда мы вдыхаем.",q:"Какой орган помогает нам дышать?",a:["Лёгкие","Желудок","Колено"],c:0,hint:"Они находятся в грудной клетке.",game:"Найди то, что помогает заботиться о дыхании.",items:["🫁","🚶","🚬"],good:[0,1]},
+  {title:"Пять чувств",story:"Глаза помогают видеть, уши — слышать, нос — чувствовать запахи, язык — вкус, а кожа — прикосновения.",q:"Чем мы слышим звуки?",a:["Ушами","Глазами","Локтями"],c:0,hint:"Они находятся по бокам головы.",game:"Выбери органы чувств.",items:["👀","👂","👃"],good:[0,1,2]}
  ]}
 };
 let activeAdventure="",activeTask=0,adventureQuizPassed=false,adventureSelected=new Set();
@@ -361,8 +376,8 @@ function startAdventureQuiz(){
 function answerAdventureQuiz(i,b){
  let t=adventures[activeAdventure].tasks[activeTask],all=[...document.querySelectorAll("#answers button")];all.forEach(x=>x.disabled=true);
  adventureQuizPassed=i===t.c;
- if(adventureQuizPassed){b.classList.add("correct");document.getElementById("feedback").textContent="🌟 Верно! Отличное открытие!";say("Правильно! "+t.hint)}
- else{b.classList.add("wrong");all[t.c].classList.add("correct");document.getElementById("feedback").textContent="Почти! "+t.hint;say("Попробуй ещё раз. "+t.hint)}
+ if(adventureQuizPassed){b.classList.add("correct");document.getElementById("feedback").textContent="🌟 Верно! Отличное открытие!";document.getElementById("speech").textContent="Ура! Я горжусь твоей догадкой! 🤩";say("Правильно! "+t.hint)}
+ else{b.classList.add("wrong");all[t.c].classList.add("correct");document.getElementById("feedback").textContent="Почти! "+t.hint;document.getElementById("speech").textContent="Не сдавайся, юный исследователь! 💡";say("Попробуй ещё раз. "+t.hint)}
  document.getElementById("nextBtn").textContent=adventureQuizPassed?"К мини-игре →":"Попробовать ещё раз";
  document.getElementById("nextBtn").style.display="block";
 }
@@ -376,7 +391,9 @@ function startAdventureMini(){
  document.getElementById("miniNext").style.display="none";
  document.getElementById("miniNext").onclick=finishAdventureTask;
  let box=document.getElementById("miniGame");box.innerHTML="";
- t.items.forEach((v,i)=>{let b=document.createElement("button");b.className="tile";b.textContent=v;b.onclick=()=>chooseAdventureTile(i,b);box.appendChild(b)});
+ t.items.forEach((v,i)=>{let b=document.createElement("button");b.className="tile";b.textContent=v;b.draggable=true;b.setAttribute("aria-label","Перетащи или нажми: "+v);b.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",String(i));e.dataTransfer.effectAllowed="move"});b.onclick=()=>chooseAdventureTile(i,b);box.appendChild(b)});
+ let drop=document.createElement("div");drop.className="drop-zone";drop.textContent="🧺 Перетащи сюда подходящие предметы — или просто нажми на них";drop.style.cssText="margin:14px auto 0;padding:16px;border:3px dashed #75bcd5;border-radius:18px;background:#effaff;text-align:center;font-weight:800;max-width:560px;";
+ drop.addEventListener("dragover",e=>{e.preventDefault();drop.style.background="#dff7e9"});drop.addEventListener("dragleave",()=>drop.style.background="#effaff");drop.addEventListener("drop",e=>{e.preventDefault();drop.style.background="#effaff";let i=Number(e.dataTransfer.getData("text/plain"));let tile=box.children[i];if(tile)chooseAdventureTile(i,tile)});box.after(drop);
  show("mini");say(t.game);
 }
 function chooseAdventureTile(i,b){
@@ -399,7 +416,10 @@ const journeyStops=[
  {key:"sky",icon:"🎈",name:"Воздушная долина",desc:"Первые шаги среди облаков"},
  {key:"ocean",icon:"🐠",name:"Подводный мир",desc:"Знакомство с жителями океана"},
  {key:"forest",icon:"🦊",name:"Таинственный лес",desc:"Тропинки растений и животных"},
- {key:"lab",icon:"🔬",name:"Большая лаборатория",desc:"Финальные научные открытия"}
+ {key:"lab",icon:"🔬",name:"Большая лаборатория",desc:"Финальные научные открытия"},
+ {key:"space",icon:"🚀",name:"Космическая станция",desc:"Планеты, звёзды и Солнце"},
+ {key:"dinos",icon:"🦕",name:"Долина динозавров",desc:"Путешествие в далёкое прошлое"},
+ {key:"body",icon:"🫀",name:"Тайны тела",desc:"Как работает наш организм"}
 ];
 function adventureCount(key){return adventureState.done.filter(x=>x.startsWith(key)).length}
 function isStopUnlocked(i){return i===0 || adventureCount(journeyStops[i-1].key)>=3}
@@ -413,7 +433,7 @@ function openJourneyMap(){
   b.disabled=!unlocked;b.onclick=()=>openAdventure(s.key);box.appendChild(b);
  });
  const total=adventureState.done.length;
- document.getElementById("mapNote").textContent=`Пройдено ${total} из 12 заданий. ${total===12?"Ты исследовал все уголки карты!":"Вперёд, к новым открытиям!"}`;
+ document.getElementById("mapNote").textContent=`Пройдено ${total} из 21 заданий. ${total===21?"Ты исследовал все уголки карты!":"Вперёд, к новым открытиям!"}`;
  show("journeyMap");
 }
 function openCollection(){
@@ -427,7 +447,10 @@ function openCollection(){
   ["🐬","Друг океана","Заверши подводное приключение",adventureCount("ocean")>=3],
   ["🦊","Хранитель леса","Заверши лесное приключение",adventureCount("forest")>=3],
   ["🔬","Юный профессор","Заверши лабораторию",adventureCount("lab")>=3],
-  ["👑","Великий исследователь","Заверши все 12 приключений",adventureState.done.length>=12]
+  ["🚀","Космический исследователь","Заверши космическое путешествие",adventureCount("space")>=3],
+  ["🦕","Знаток древнего мира","Заверши долину динозавров",adventureCount("dinos")>=3],
+  ["❤️","Знаток своего тела","Заверши тайны тела",adventureCount("body")>=3],
+  ["👑","Великий исследователь","Заверши все 21 приключение",adventureState.done.length>=21]
  ];
  const box=document.getElementById("collectionGrid");box.innerHTML="";
  awards.forEach(a=>{let d=document.createElement("div");d.className="trophy "+(!a[3]?"locked":"");d.innerHTML=`<div class="trophy-icon">${a[0]}</div><b>${a[1]}</b><small>${a[3]?"Получено!":a[2]}</small>`;box.appendChild(d)});
