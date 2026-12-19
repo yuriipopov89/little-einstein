@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Маленький Эйнштейн">
-<title>Маленький Эйнштейн — Большие приключения v0.7</title>
+<title>Маленький Эйнштейн — Большие приключения v0.8</title>
 <style>
 :root{--ink:#24435d;--sky:#8de1f5;--blue:#68c9ed;--gold:#ffd36e;--green:#7bd9a2;--pink:#ff9eb7;--white:#fff;--shadow:#367f9140}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
@@ -166,13 +166,17 @@ header{padding-top:16px}
 .trophy.locked{filter:grayscale(1);opacity:.48}
 @media(max-width:560px){.home-tools{grid-template-columns:1fr}.collection-grid{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.professor-img,.hero:after{animation:none}}
+.portal-worlds .world.portal-locked{filter:grayscale(.85);opacity:.58;position:relative}
+.portal-worlds .world.portal-locked:disabled{cursor:not-allowed}
+.portal-worlds .world.portal-locked small:after{content:" · 🔒"}
+
 
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand">🔬 МАЛЕНЬКИЙ ЭЙНШТЕЙН<br><small>БОЛЬШИЕ ПРИКЛЮЧЕНИЯ · v0.7</small></div>
+ <div class="brand">🔬 МАЛЕНЬКИЙ ЭЙНШТЕЙН<br><small>БОЛЬШИЕ ПРИКЛЮЧЕНИЯ · v0.8</small></div>
  <div class="stats"><div class="stat">⭐ <span id="stars">0</span></div><div class="stat">🏅 <span id="medals">0</span></div></div>
 </header>
 
@@ -190,13 +194,13 @@ header{padding-top:16px}
  <section class="lab-banner"><span class="lab-icon">🧪</span><span><b>Волшебная лаборатория</b><small>Каждый урок — новое открытие!</small></span><span class="lab-sparkle">✨</span></section>
  <div class="heading" style="margin-top:22px">🚀 Большие приключения</div>
  <section class="worlds portal-worlds">
-  <button class="world air" onclick="openAdventure('sky')"><span class="art">🎈</span><b>Воздушное</b><small>Шар и ветер</small></button>
-  <button class="world water" onclick="openAdventure('ocean')"><span class="art">🐠</span><b>Подводное</b><small>Тайны океана</small></button>
-  <button class="world nature" onclick="openAdventure('forest')"><span class="art">🦊</span><b>Лесное</b><small>Жизнь леса</small></button>
-  <button class="world" onclick="openAdventure('lab')"><span class="art">🔬</span><b>Лаборатория</b><small>Опыты и открытия</small></button>
-  <button class="world" onclick="openAdventure('space')"><span class="art">🚀</span><b>Космос</b><small>Планеты и звёзды</small></button>
-  <button class="world" onclick="openAdventure('dinos')"><span class="art">🦖</span><b>Динозавры</b><small>Мир прошлого</small></button>
-  <button class="world" onclick="openAdventure('body')"><span class="art">🫀</span><b>Тело человека</b><small>Как мы устроены</small></button>
+  <button class="world air" data-adventure="sky" onclick="openAdventure('sky')"><span class="art">🎈</span><b>Воздушное</b><small>Шар и ветер</small></button>
+  <button class="world water" data-adventure="ocean" onclick="openAdventure('ocean')"><span class="art">🐠</span><b>Подводное</b><small>Тайны океана</small></button>
+  <button class="world nature" data-adventure="forest" onclick="openAdventure('forest')"><span class="art">🦊</span><b>Лесное</b><small>Жизнь леса</small></button>
+  <button class="world" data-adventure="lab" onclick="openAdventure('lab')"><span class="art">🔬</span><b>Лаборатория</b><small>Опыты и открытия</small></button>
+  <button class="world" data-adventure="space" onclick="openAdventure('space')"><span class="art">🚀</span><b>Космос</b><small>Планеты и звёзды</small></button>
+  <button class="world" data-adventure="dinos" onclick="openAdventure('dinos')"><span class="art">🦖</span><b>Динозавры</b><small>Мир прошлого</small></button>
+  <button class="world" data-adventure="body" onclick="openAdventure('body')"><span class="art">🫀</span><b>Тело человека</b><small>Как мы устроены</small></button>
  </section>
  <section class="progress-card"><span>🌟 Задания приключений</span><span><strong id="adventureCompleted">0</strong> / 24</span></section>
   <section class="progress-card"><span>🏆 Мои открытия</span><span><strong id="completed">0</strong> / 15 уроков</span></section>
@@ -204,6 +208,7 @@ header{padding-top:16px}
  <div class="home-tools">
   <button class="btn" onclick="openJourneyMap()">🗺️ Карта путешествий</button>
   <button class="btn gold" onclick="openCollection()">🏆 Коллекция наград</button>
+  <button class="btn blue" onclick="confirmResetProgress()">🔄 Сбросить прогресс</button>
  </div>
 </main>
 
@@ -348,8 +353,51 @@ let activeAdventure="",activeTask=0,adventureQuizPassed=false,adventureSelected=
 let adventureState={done:[]};
 try{adventureState={...adventureState,...JSON.parse(localStorage.getItem("littleEinstein04")||"{}")}}catch(e){}
 function saveAdventure(){localStorage.setItem("littleEinstein04",JSON.stringify(adventureState));updateAdventureStats()}
-function updateAdventureStats(){let n=adventureState.done.length;let el=document.getElementById("adventureCompleted");if(el)el.textContent=n}
+function confirmResetProgress(){
+ const approved=window.confirm("Сбросить весь игровой прогресс?\n\nЗвёзды, медали, достижения и выполненные задания будут обнулены. Все 7 миров останутся в игре, а приключения снова будут открываться по порядку. Отменить это действие будет нельзя.");
+ if(!approved)return;
+ state={stars:0,done:[],medals:[]};
+ adventureState={done:[]};
+ localStorage.removeItem("littleEinstein02");
+ localStorage.removeItem("littleEinstein04");
+ localStorage.removeItem("einsteinProgress");
+ save();
+ saveAdventure();
+ updateStats();
+ updateAdventureStats();
+ show("home");
+ const speech=document.getElementById("speech");
+ if(speech)speech.textContent="Прогресс сброшен! Все приключения снова ждут тебя по порядку. 🚀";
+ say("Готово! Прогресс сброшен. Начинай новое путешествие!");
+}
+function updateAdventureStats(){
+ let n=adventureState.done.length;
+ let el=document.getElementById("adventureCompleted");if(el)el.textContent=n;
+ refreshAdventurePortals();
+}
+function refreshAdventurePortals(){
+ document.querySelectorAll("[data-adventure]").forEach(btn=>{
+  const key=btn.dataset.adventure;
+  const index=journeyStops.findIndex(s=>s.key===key);
+  const unlocked=index>=0 && isStopUnlocked(index);
+  btn.disabled=!unlocked;
+  btn.classList.toggle("portal-locked",!unlocked);
+  btn.setAttribute("aria-disabled",String(!unlocked));
+  const small=btn.querySelector("small");
+  if(small){
+   const original=small.dataset.originalText || small.textContent;
+   small.dataset.originalText=original;
+   small.textContent=unlocked?original:"Сначала предыдущее приключение";
+  }
+ });
+}
 function openAdventure(key){
+ const stopIndex=journeyStops.findIndex(s=>s.key===key);
+ if(stopIndex<0 || !isStopUnlocked(stopIndex)){
+  const msg="Это приключение пока закрыто. Сначала заверши предыдущее — тогда откроется следующий мир!";
+  const speech=document.getElementById("speech");if(speech)speech.textContent=msg;
+  say(msg);return;
+ }
  activeAdventure=key;let a=adventures[key];
  document.getElementById("adventureIcon").textContent=a.icon;
  document.getElementById("adventureTitle").textContent=a.title;
@@ -467,7 +515,7 @@ function openCollection(){
  show("collection");
 }
 
-updateStats();updateAdventureStats();
+updateStats();updateAdventureStats();refreshAdventurePortals();
 </script>
 </body>
 </html>
